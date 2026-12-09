@@ -1,13 +1,20 @@
-class Solution():
-    def majorityElement(self,nums):
-        count=0
-        candidate=0
+class Solution(object):
+    def majorityElement(self, nums):
+        d={}
         for i in nums:
-            if count==0:
-                 candidate=i
-            if candidate==i:
-                count+=1
+            if i in d:
+                d[i]+=1
             else:
-                count-=1
+                d[i]=1
         
-        return candidate        
+        maxi=max(d.values())
+        for i in d:
+            if d[i]==maxi:
+                return i
+        
+
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        
