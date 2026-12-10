@@ -3,17 +3,20 @@ class Solution(object):
         l=0
         r=len(height)-1
         maxi=0
-    
-
         while l<r:
-            n=r-l
-            sol=n*(min(height[l],height[r]))
-            maxi=max(maxi,sol)
-            if height[l]> height[r]:
-                r-=1
-            else:
+            cap=min(height[l],height[r])
+            maxi=max(maxi,cap*(abs(l-r)))
+            if height[l]<height[r]:
                 l+=1
-        return maxi
+            else:
+                r-=1
+        return (maxi)
+
+        """
+        :type prices: List[int]
+        :rtype: int
+        """
+        
         """
         :type height: List[int]
         :rtype: int
