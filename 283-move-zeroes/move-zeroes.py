@@ -1,19 +1,20 @@
 class Solution(object):
     def moveZeroes(self, nums):
-        left=right=0
-        if len(nums)==0:
-            return nums
-        while right<len(nums):
-            if nums[left]==nums[right]:
-                right+=1
-            elif nums[left]==0 and (left<right):
-                nums[left],nums[right]=nums[right],nums[left]
-                right+=1
-                left+=1
+        l=0
+        r=1
+        while r!=len(nums):
+            if nums[l]==0:
+                if nums[r]!=0:
+                    nums[l],nums[r]=nums[r],nums[l]
+                else:
+                    r+=1
             else:
-                left+=1
-        
+                l+=1
+                r+=1
+        return nums
 
+
+    
         """
         :type nums: List[int]
         :rtype: None Do not return anything, modify nums in-place instead.
