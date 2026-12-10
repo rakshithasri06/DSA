@@ -1,10 +1,15 @@
-class Solution():
+class Solution(object):
     def twoSum(self, nums, target):
-        dic={}
-        for i,num in enumerate(nums):
-            comp=target-num
-            if comp in dic:
-                return(dic[comp],i)
-            else:
-                dic[num]=i
-
+        l=[]
+        for i in range(len(nums)):
+            n=nums[:i]+nums[i+1:]
+            if (target-nums[i] ) in n:
+                l.append(i)
+        return l
+        
+        """
+        :type nums: List[int]
+        :type target: int
+        :rtype: List[int]
+        """
+        
