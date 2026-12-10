@@ -1,35 +1,26 @@
-class Solution:
+class Solution(object):
     def threeSum(self, nums):
-        res = []
         nums.sort()
-
-        for i, a in enumerate(nums):
-
-            # Skip duplicate first elements
-            if i > 0 and a == nums[i - 1]:
-                continue
-
-            l = i + 1
-            r = len(nums) - 1
-
-            while l < r:
-
-                threeSum = a + nums[l] + nums[r]
-
-                if threeSum > 0:
-                    r -= 1
-
-                elif threeSum < 0:
-                    l += 1
-
+        k=[]
+        for i in range(len(nums)-2):
+            l=i+1
+            r=len(nums)-1
+            while l<r:
+                sums=nums[i]+nums[l]+nums[r]
+                if sums==0 and [nums[i],nums[l],nums[r]]not in k:
+                    k.append([nums[i],nums[l],nums[r]])
+                    l+=1
+                    r-=1
                 else:
-                    res.append([a, nums[l], nums[r]])
+                    if sums>0:
+                        r-=1
+                    else:
+                        l+=1
+        return k
 
-                    # Move left pointer
-                    l += 1
 
-                    # Skip duplicate second elements
-                    while l < r and nums[l] == nums[l - 1]:
-                        l += 1
-
-        return res
+        """
+        :type nums: List[int]
+        :rtype: List[List[int]]
+        """
+        
