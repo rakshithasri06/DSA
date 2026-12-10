@@ -1,19 +1,25 @@
 class Solution(object):
-    def minSubArrayLen(self, target, nums):
-        left = 0
-        total = 0
-        ans = float("inf")
-
-        for right in range(len(nums)):
-            total += nums[right]
-
-            while total >= target:
-                ans = min(ans, right - left + 1)
-
-                total -= nums[left]
-                left += 1
-
-        if ans == float("inf"):
+    def minSubArrayLen(self, target, arr):
+        left=0
+        ml=float("inf")
+        t=0
+        for r in range(len(arr)):
+            t=t+arr[r]
+            while t>=target:
+                l=r-left+1
+                ml=min(ml,l)
+                t-=arr[left]
+                left+=1
+        if ml==float("inf"):
             return 0
+        
+        return ml
 
-        return ans
+
+
+        """
+        :type target: int
+        :type nums: List[int]
+        :rtype: int
+        """
+        
