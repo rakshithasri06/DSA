@@ -3,10 +3,10 @@ class Solution(object):
         l=0
         r=len(numbers)-1
         while l<r:
-            total = numbers[l]+numbers[r]
-            if total==target:
+            t = numbers[l]+numbers[r]
+            if t==target:
                 return [l+1,r+1]
-            elif total>target:
+            elif t>target:
                 r-=1
             else:
                 l+=1
