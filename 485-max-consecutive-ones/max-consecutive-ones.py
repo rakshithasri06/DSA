@@ -3,13 +3,12 @@ class Solution(object):
         i=0
         ml=0
         c=0
-        for j in range(len(nums)):
-            if nums[j]==1:
+        for j in nums:
+            if j==1:
                 c+=1
                 ml=max(ml,c)
             else:
                 c=0
-                i=j+1
 
         return(ml)
         """
