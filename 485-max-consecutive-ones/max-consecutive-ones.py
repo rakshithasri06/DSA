@@ -6,11 +6,11 @@ class Solution(object):
         for j in range(len(nums)):
             if nums[j]==1:
                 c+=1
-            else:
                 ml=max(ml,c)
+            else:
                 c=0
                 i=j+1
-        ml=max(ml,c)
+
         return(ml)
         """
         :type nums: List[int]
