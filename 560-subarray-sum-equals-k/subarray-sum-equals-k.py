@@ -1,18 +1,18 @@
 class Solution(object):
-    def subarraySum(self,nums, k):
-        count = 0
-        curr_sum = 0
-        prefix = {0: 1}  # important base case
+    def subarraySum(self, nums, k):
+        res = curSum = 0
+        prefixSums = { 0 : 1 }
 
         for num in nums:
-            curr_sum += num
+            curSum += num
+            diff = curSum - k
 
-            if (curr_sum - k) in prefix:
-                count += prefix[curr_sum - k]
+            res += prefixSums.get(diff, 0)
+            prefixSums[curSum] = 1 + prefixSums.get(curSum, 0)
 
-            prefix[curr_sum] = prefix.get(curr_sum, 0) + 1
+        return res
 
-        return count
+
         """
         :type nums: List[int]
         :type k: int
