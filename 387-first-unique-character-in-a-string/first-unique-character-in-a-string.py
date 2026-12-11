@@ -1,16 +1,12 @@
 class Solution(object):
     def firstUniqChar(self, s):
-        f=len(s)
-        if f==1:
-            return 0
-        for i in range(len(s)-1):
-            if s[i]==s[i+1]:
-                continue
-            elif s.count(s[i])==1:
-                return i
-        if s.count(s[f-1])==1:
-            return (f-1)
+        count = defaultdict(int)
+        for c in s:
+            count[c] += 1
 
+        for i, c in enumerate(s):
+            if count[c] == 1:
+                return i
         return -1
         
         """
