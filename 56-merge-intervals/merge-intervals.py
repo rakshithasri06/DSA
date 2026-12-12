@@ -1,19 +1,19 @@
 class Solution(object):
-    def merge(self, interval):
-        if not interval:
-            return []
+    def merge(self, intervals):
+        l=[]
+        i=0
+        intervals.sort()
+        l=[]
+        i=0
 
-        interval.sort()
-        result=[interval[0]] #result=[1,3]
-        for i in (interval[1:]):
-            j=result[-1] #j=[1,3]
-            if j[1]>=i[0]: #3>2
-                result[-1]=[j[0],max(j[-1],i[-1])]
+        while i<len(intervals):
+            if l and l[-1][1]>=intervals[i][0]:
+                l[-1][1]=max(l[-1][1],intervals[i][1])
             else:
-                result.append(i)
-        return result
-
-
+                l.append(intervals[i])
+            i+=1
+            
+        return (l)
         """
         :type intervals: List[List[int]]
         :rtype: List[List[int]]
