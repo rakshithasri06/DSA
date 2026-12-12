@@ -1,26 +1,28 @@
 class Solution(object):
     def search(self, nums, target):
-        l = 0
-        r = len(nums) - 1
+        low=0
+        high=len(nums)-1
+        while low <= high:
+            mid = (low+high)//2
 
-        while l <= r:
-            middle = (l + r) // 2
+            if nums[mid] == target:
+                return(mid)
 
-            if nums[middle] == target:
-                return middle
-
-            # Left half is sorted
-            if nums[l] <= nums[middle]:
-                if nums[l] <= target < nums[middle]:
-                    r = middle - 1
+            if nums[low] <= nums[mid]:
+                if nums[low] <= target < nums[mid]:
+                    high = mid-1
                 else:
-                    l = middle + 1
+                    low = mid+1
 
-            # Right half is sorted
             else:
-                if nums[middle] < target <= nums[r]:
-                    l = middle + 1
+                if nums[mid] < target <= nums[high]:
+                    low = mid+1
                 else:
-                    r = middle - 1
-
+                    high = mid-1
         return -1
+        """
+        :type nums: List[int]
+        :type target: int
+        :rtype: int
+        """
+        
