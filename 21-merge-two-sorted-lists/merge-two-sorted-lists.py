@@ -5,22 +5,24 @@
 #         self.next = next
 class Solution(object):
     def mergeTwoLists(self, list1, list2):
-        dummy=ListNode(0)
-        tail=dummy
+        head=ListNode(0)
+        curr=head
         while list1 and list2:
             if list1.val<=list2.val:
-                tail.next=list1
+                curr.next=list1
                 list1=list1.next
-            else:
-                tail.next=list2
+            elif list1.val>list2.val:
+                curr.next=list2
                 list2=list2.next
-            tail=tail.next
-
+            curr=curr.next
         if list1:
-            tail.next=list1
+            curr.next=list1
         else:
-            tail.next=list2
-        return dummy.next
+            curr.next=list2
+        return head.next
+
+
+
         """
         :type list1: Optional[ListNode]
         :type list2: Optional[ListNode]
