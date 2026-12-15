@@ -1,5 +1,6 @@
 class Solution(object):
     def nextGreaterElement(self, nums1, nums2):
+        '''
         res=[]
         for i in nums1:
             for j in nums2[nums2.index(i):]:
@@ -9,21 +10,27 @@ class Solution(object):
                 if j==nums2[-1]:
                     res.append(-1)
         return res
-
         '''
-        stack=[-1]
+        stack=[]
         res=[]
+        d={}
+
         for i in nums2:
-            if stack and stack[-1]<i:
-                stack.append(i)
-        stack=stack[1:]
-        for i in nums1:
-            if i in stack and stack.index(i)!=len(stack)-1:
-                res.append(stack[stack.index(i)+1])
+            while stack and stack[-1]<i:
+                d[stack[-1]]=i
+                stack.pop()
+            stack.append(i)
+
+        for j in nums1:
+            if j in d:
+                res.append(d[j])
             else:
                 res.append(-1)
-        return res
-        '''
+
+        return (res)
+
+                
+
         """
         :type nums1: List[int]
         :type nums2: List[int]
