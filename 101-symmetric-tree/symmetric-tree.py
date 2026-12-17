@@ -6,26 +6,17 @@
 #         self.right = right
 class Solution(object):
     def isSymmetric(self, root):
-        def invertTree(root):
-            if root==None:
-                return 
-            root.left, root.right = root.right, root.left
-            invertTree(root.left)
-            invertTree(root.right)
-        invertTree(root.left)
-        l=[]
-        m=[]
-        def traverse(root,arr):
-            if root==None:
-                arr.append(None)
-                return 
-            arr.append(root.val)
-            traverse(root.left,arr)
-            traverse(root.right,arr)
-        traverse(root.left,l)
-        traverse(root.right,m)
-        
-        return l==m
+        def sametree(p,q):
+            if p is None and q is None:
+                return True
+            if p is None or q is None:
+                return False
+            if p.val!=q.val:
+                return False
+            return(sametree(p.left,q.right)) and (sametree(p.right,q.left))
+
+        return(sametree(root.left,root.right))
+ 
 
 
         """
