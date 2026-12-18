@@ -1,29 +1,24 @@
 class Solution(object):
     def permuteUnique(self, nums):
-        res = []
-        used = [False] * len(nums)
 
-        def dfs(cur):
-            if len(cur) == len(nums) and cur[:] not in res:
-                res.append(cur[:])
+        res = []
+        a=set()
+        def backtrack(curr):
+            if len(curr) == len(nums) :
+                if curr[:] not in res:
+                    res.append(curr[:])
                 return
 
             for i in range(len(nums)):
-                if used[i] == False:
+                if i not in a :
+                    curr.append(nums[i])
+                    a.add(i)
+                    backtrack(curr)
+                    curr.pop()
+                    a.remove(i)
 
-                    # choose
-                    cur.append(nums[i])
-                    used[i] = True
-
-                    # explore
-                    dfs(cur)
-
-                    # undo
-                    used[i] = False
-                    cur.pop()
-
-        dfs([])
-        return res
+        backtrack([])
+        return (res) 
         """
         :type nums: List[int]
         :rtype: List[List[int]]
